@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HashMap</title>
+</head>
+<body>
+    <h1 th:text="${datos.mensaje}">Texto por defecto</h1>
+    <h2 th:text="${datos.nombre}">Nombre por defecto</h2>
+    <p th:text="${datos.profesion}">Profesion por defecto</p>
+
+    <p>Años de experiencia: <span th:text="${datos.experiencia}"></span></p>
+
+    <h3>Tecnologias:</h3>
+    <ul>
+        <li th:each="tec:${datos.tecnologias}" th:text="${tec}"></li>
+    </ul>
+</body>
+</html>
