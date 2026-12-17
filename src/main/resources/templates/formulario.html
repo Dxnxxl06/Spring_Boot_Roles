@@ -1,11 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Nuevo usuario</title>
 </head>
 <body>
-    
+    <h1>Nuevo usuario</h1>
+    <form th:action="@{/usuarios}" th:object="${usuario}" method="post">
+        <p><label>Nombre <input type="text" th:field="*{firstName}" required></label></p>
+        <p><label>Apellido <input type="text" th:field="*{lastName}" required></label></p>
+        <p><label>Usuario <input type="text" th:field="*{username}" required></label></p>
+        <p><label>Contraseña <input type="password" th:field="*{password}" required minlength="8"></label></p>
+        <p>
+            <label>Rol
+                <select th:field="*{roles}">
+                    <option th:each="rol : ${roles}" th:value="${rol}" th:text="${rol}"></option>
+                </select>
+            </label>
+        </p>
+        <button type="submit">Registrar</button>
+    </form>
+    <p><a th:href="@{/usuarios}">Ver usuarios registrados</a></p>
 </body>
 </html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios</title>
+</head>
+<body>
+    <h1>Usuarios registrados</h1>
+    <p th:if="${#lists.isEmpty(usuarios)}">Aún no hay usuarios registrados.</p>
+    <table th:unless="${#lists.isEmpty(usuarios)}" border="1" cellpadding="6">
+        <thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th></tr></thead>
+        <tbody>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.firstName + ' ' + u.lastName}"></td>
+                <td th:text="${u.username}"></td>
+                <td th:text="${u.roles}"></td>
+            </tr>
+        </tbody>
+    </table>
+    <p><a th:href="@{/usuarios/form}">Registrar otro usuario</a></p>
+</body>
+</html>

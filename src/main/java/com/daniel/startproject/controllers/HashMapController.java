@@ -13,10 +13,10 @@ public class HashMapController {
         
         datos.put("mensaje", "Bienvenido a Spring Boot con Thymeleaf");
         datos.put("nombre", "Daniel Plazas ");
-        datos.put("profesion", "Intento de Ingeniero FullStack");
+        datos.put("profesion", "Desarrollador Fullstack");
         
         // Agregamos algunos datos adicionales para demostrar el uso del Map
-        datos.put("experiencia", 5);
+        datos.put("experiencia", 1);
         datos.put("tecnologias", new String[]{"Java", "Spring", "JavaScript", "Pyhton"});
         
         model.addAttribute("datos", datos);
